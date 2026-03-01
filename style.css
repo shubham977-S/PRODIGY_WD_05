@@ -1,0 +1,307 @@
+/* ===============================
+   GLOBAL STYLES
+================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    transition: all 0.4s ease;
+}
+
+/* ===============================
+   DARK MODE
+================================== */
+
+body.dark {
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: #f1f1f1;
+}
+
+/* ===============================
+   CONTAINER
+================================== */
+
+.container {
+    width: 95%;
+    max-width: 900px;
+    margin-top: 40px;
+    padding: 30px;
+    border-radius: 25px;
+    backdrop-filter: blur(18px);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* ===============================
+   HEADER
+================================== */
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* ===============================
+   SEARCH SECTION
+================================== */
+
+.search-section {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.search-section input {
+    width: 60%;
+    padding: 12px 15px;
+    border-radius: 30px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+}
+
+.search-section button {
+    padding: 12px 16px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: white;
+    color: #2a5298;
+    transition: 0.3s;
+}
+
+.search-section button:hover {
+    transform: scale(1.1);
+}
+
+/* ===============================
+   THEME TOGGLE
+================================== */
+
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    border: none;
+    padding: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    transition: 0.3s;
+}
+
+.theme-toggle:hover {
+    transform: rotate(20deg) scale(1.1);
+}
+
+/* ===============================
+   WEATHER CARD
+================================== */
+
+.weather-card {
+    margin-top: 20px;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.2);
+    animation: slideUp 0.6s ease;
+}
+
+.weather-header h2 {
+    font-size: 1.8rem;
+}
+
+.weather-animation {
+    height: 150px;
+    margin: 15px 0;
+}
+
+.temperature-section h1 {
+    font-size: 3rem;
+    font-weight: 600;
+}
+
+.temperature-section p {
+    text-transform: capitalize;
+    opacity: 0.9;
+}
+
+/* ===============================
+   DETAILS GRID
+================================== */
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.detail-item {
+    padding: 15px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(6px);
+    transition: 0.3s;
+}
+
+.detail-item:hover {
+    transform: translateY(-5px);
+    background: rgba(255,255,255,0.25);
+}
+
+.detail-item i {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.detail-item span {
+    display: block;
+    font-weight: 600;
+}
+
+/* ===============================
+   FORECAST SECTION
+================================== */
+
+.forecast-section {
+    margin-top: 30px;
+}
+
+.forecast-section h3 {
+    margin-bottom: 15px;
+}
+
+.forecast-container {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.forecast-card {
+    min-width: 120px;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(6px);
+    transition: 0.3s;
+}
+
+.forecast-card:hover {
+    transform: scale(1.05);
+}
+
+/* ===============================
+   LOADING & ERROR
+================================== */
+
+.loading,
+.error {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(255,255,255,0.3);
+    border-top: 4px solid white;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    animation: spin 1s linear infinite;
+}
+
+.error {
+    color: #ffb3b3;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ===============================
+   FOOTER
+================================== */
+
+footer {
+    margin: 25px 0;
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+/* ===============================
+   ANIMATIONS
+================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===============================
+   RESPONSIVE
+================================== */
+
+@media (max-width: 600px) {
+    .search-section input {
+        width: 100%;
+    }
+
+    .search-section {
+        flex-wrap: wrap;
+    }
+
+    .forecast-container {
+        gap: 10px;
+    }
+}
